@@ -78,6 +78,17 @@ REQUIRED_MARKERS = (
 
 MAX_CHARS = 1000
 
+# The seven identity anchors the first line promises to reuse.
+ANCHORS = (
+    "round face",
+    "amber eyes",
+    "3 freckles",
+    "copper bob",
+    "teal L streak",
+    "mustard coat",
+    "red boots",
+)
+
 
 def check(text):
     """Return gate/brief problems with text; empty list means valid."""
@@ -91,6 +102,9 @@ def check(text):
     for marker in REQUIRED_MARKERS:
         if marker not in text:
             problems.append("brief marker missing: " + marker)
+    for anchor in ANCHORS:
+        if anchor not in text:
+            problems.append("identity anchor missing: " + anchor)
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
